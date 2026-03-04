@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+.chat-container {
+    width: 90%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+}
+
+h2 {
+    text-align: center;
+    color: #4a4a4a;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+#chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+#chat-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chat-box::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 12px;
+    max-width: 80%;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-message {
+    background: #667eea;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.bot-message {
+    background: #e2e8f0;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    /* Allows dropping below if needed */
+}
+
+/* Make dropdown nicer */
+#target-lang {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+#target-lang:focus {
+    border-color: #667eea;
+}
+
+input {
+    flex: 2;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+button {
+    padding: 12px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.thinking {
+    font-size: 0.85rem;
+    color: #718096;
+    font-style: italic;
+    align-self: flex-start;
+    margin-left: 10px;
+}
+
+#mic-btn {
+    background: #e2e8f0;
+    color: #333;
+    padding: 12px 15px;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#mic-btn:hover {
+    background: #cbd5e1;
+}
+
+/* Markdown Styles */
+.markdown-body {
+    width: 100%;
+}
+
+.markdown-body p {
+    margin-bottom: 8px;
+}
+
+.markdown-body p:last-child {
+    margin-bottom: 0;
+}
+
+.markdown-body pre {
+    background: #1e1e1e;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+    overflow-x: auto;
+    font-size: 0.9em;
+}
+
+.markdown-body code {
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* Inline code specifically */
+.markdown-body :not(pre)>code {
+    background: rgba(0, 0, 0, 0.08);
+    /* slightly darker background for inline code */
+    padding: 2px 4px;
+    border-radius: 4px;
+    color: #e53e3e;
+    /* distinct color for inline code */
+}
+
+/* Make sure bot-message with code doesn't shrink weirdly */
+.bot-message {
+    background: #e2e8f0;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    position: relative;
+    padding-right: 40px;
+    min-width: 150px;
+    /* slight increase */
+}
+
+/* Ensure speaker button styling doesn't interfere */
+.speaker-btn {
+    background: transparent;
+    border: none;
+    color: #667eea;
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    /* keep it docked to the bottom right */
+    cursor: pointer;
+    padding: 5px;
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+    opacity: 0.6;
+    z-index: 10;
+}
+
+.markdown-body table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.markdown-body th,
+.markdown-body td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 10px;
+    text-align: left;
+}
+
+.markdown-body th {
+    background-color: #f1f5f9;
+}
+
+.bot-message {
+    background: #e2e8f0;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    position: relative;
+    padding-right: 40px;
+    /* Make room for speaker */
+    min-width: 100px;
+}
+
+.speaker-btn {
+    background: transparent;
+    border: none;
+    color: #667eea;
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    cursor: pointer;
+    padding: 5px;
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+    opacity: 0.6;
+}
+
+.speaker-btn:hover {
+    transform: scale(1.1);
+    opacity: 1;
+    background: transparent;
+}

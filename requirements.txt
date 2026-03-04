@@ -1,0 +1,5 @@
+flask
+langdetect
+openai
+deep-translator
+python-dotenv
